@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ShiritoriApp.Models"
+             xmlns:viewmodels="clr-namespace:ShiritoriApp.ViewModels"
+             x:Class="ShiritoriApp.Views.PlayPage"
+             x:DataType="viewmodels:GameViewModel"
+             Title="Play"
+             BackgroundColor="#F0FDFA">
+
+    <!-- Rows: title, next letter, word box and button, waiting, error, status, history, new game.
+         Only the history row has height *, so only the history scrolls -->
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto"
+          RowSpacing="12">
+
+        <!-- Title -->
+        <Label Grid.Row="0"
+               Text="Shiritori"
+               BackgroundColor="#99F6E4"
+               TextColor="#134E4A"
+               FontSize="26"
+               FontFamily="OpenSansSemibold"
+               HorizontalTextAlignment="Center"
+               Padding="0,16" />
+
+        <!-- Which letter the next word must start with -->
+        <Label Grid.Row="1"
+               Text="{Binding NextLetterText}"
+               TextColor="#0F766E"
+               FontFamily="OpenSansSemibold"
+               FontSize="20"
+               HorizontalTextAlignment="Center"
+               Margin="24,0" />
+
+        <!-- Box for typing the word, with the Play button next to it -->
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="12"
+              Margin="24,0">
+            <Border Grid.Column="0"
+                    Stroke="#5EEAD4"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    Padding="8,0">
+                <Entry Text="{Binding WordInput}"
+                       Placeholder="Type a word..."
+                       PlaceholderColor="#64748B"
+                       TextColor="#134E4A"
+                       FontFamily="OpenSansRegular"
+                       FontSize="20"
+                       MaxLength="30"
+                       IsEnabled="{Binding IsNotBusy}"
+                       ReturnCommand="{Binding PlayCommand}" />
+            </Border>
+            <Button Grid.Column="1"
+                    Text="PLAY"
+                    Command="{Binding PlayCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    BackgroundColor="#2DD4BF"
+                    TextColor="#134E4A"
+                    FontSize="18"
+                    FontFamily="OpenSansSemibold"
+                    CornerRadius="0"
+                    WidthRequest="110" />
+        </Grid>
+
+        <!-- Spinning circle: shown only while we wait for Gemini -->
+        <ActivityIndicator Grid.Row="3"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="#0F766E"
+                           HeightRequest="32" />
+
+        <!-- Error message: shown only when there is an error -->
+        <Label Grid.Row="4"
+               Text="{Binding ErrorMessage}"
+               IsVisible="{Binding HasError}"
+               BackgroundColor="#FEE2E2"
+               TextColor="#B91C1C"
+               FontFamily="OpenSansRegular"
+               FontSize="15"
+               HorizontalTextAlignment="Center"
+               Padding="8"
+               Margin="24,0" />
+
+        <!-- What happened in the last move -->
+        <Label Grid.Row="5"
+               Text="{Binding StatusMessage}"
+               TextColor="#134E4A"
+               FontSize="18"
+               FontFamily="OpenSansSemibold"
+               HorizontalTextAlignment="Center"
+               Margin="24,0" />
+
+        <!-- The word history: one row for each Turn in Turns -->
+        <CollectionView Grid.Row="6"
+                        ItemsSource="{Binding Turns}"
+                        Margin="24,0">
+
+            <!-- Shown while the list is empty -->
+            <CollectionView.EmptyView>
+                <Label Text="No words yet."
+                       TextColor="#64748B"
+                       FontFamily="OpenSansRegular"
+                       FontSize="16"
+                       HorizontalTextAlignment="Center"
+                       Padding="0,24" />
+            </CollectionView.EmptyView>
+
+            <!-- How one row looks. Inside the template the bindings read from a Turn -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Turn">
+                    <Grid ColumnDefinitions="40,*,Auto"
+                          ColumnSpacing="8"
+                          Padding="0,8">
+                        <Label Grid.Column="0"
+                               Text="{Binding Number}"
+                               TextColor="#0F766E"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="20" />
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="{Binding Word}"
+                                   TextColor="#134E4A"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="20" />
+                            <Label Text="{Binding Explanation}"
+                                   TextColor="#64748B"
+                                   FontFamily="OpenSansRegular"
+                                   FontSize="14" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2"
+                               Text="{Binding Player}"
+                               TextColor="#0F766E"
+                               FontFamily="OpenSansRegular"
+                               FontSize="14" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- New game button -->
+        <Button Grid.Row="7"
+                Text="New game"
+                Command="{Binding NewGameCommand}"
+                IsEnabled="{Binding IsNotBusy}"
+                BackgroundColor="White"
+                BorderColor="#2DD4BF"
+                BorderWidth="1"
+                TextColor="#0F766E"
+                FontSize="20"
+                FontFamily="OpenSansSemibold"
+                CornerRadius="0"
+                WidthRequest="220"
+                HorizontalOptions="Center"
+                Margin="0,0,0,24" />
+    </Grid>
+</ContentPage>

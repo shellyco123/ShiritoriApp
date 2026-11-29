@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ShiritoriApp.ViewModels"
+             x:Class="ShiritoriApp.Views.StatsPage"
+             x:DataType="viewmodels:GameViewModel"
+             Title="Stats"
+             BackgroundColor="#F0FDFA">
+
+    <!-- This page shows the same game as the Play page,
+         because both pages receive the same GameViewModel -->
+    <VerticalStackLayout Spacing="16">
+
+        <!-- Title -->
+        <Label Text="Game stats"
+               BackgroundColor="#99F6E4"
+               TextColor="#134E4A"
+               FontSize="26"
+               FontFamily="OpenSansSemibold"
+               HorizontalTextAlignment="Center"
+               Padding="0,16" />
+
+        <!-- One row for each number: the name on the left, the value on the right -->
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              ColumnDefinitions="*,Auto"
+              RowSpacing="16"
+              Margin="24,8">
+
+            <Label Grid.Row="0" Grid.Column="0"
+                   Text="Turns played"
+                   TextColor="#0F766E"
+                   FontFamily="OpenSansRegular"
+                   FontSize="18" />
+            <Label Grid.Row="0" Grid.Column="1"
+                   Text="{Binding TurnCount}"
+                   TextColor="#134E4A"
+                   FontFamily="OpenSansSemibold"
+                   FontSize="18" />
+
+            <Label Grid.Row="1" Grid.Column="0"
+                   Text="Last word"
+                   TextColor="#0F766E"
+                   FontFamily="OpenSansRegular"
+                   FontSize="18" />
+            <Label Grid.Row="1" Grid.Column="1"
+                   Text="{Binding CurrentWord}"
+                   TextColor="#134E4A"
+                   FontFamily="OpenSansSemibold"
+                   FontSize="18" />
+
+            <Label Grid.Row="2" Grid.Column="0"
+                   Text="Longest word"
+                   TextColor="#0F766E"
+                   FontFamily="OpenSansRegular"
+                   FontSize="18" />
+            <Label Grid.Row="2" Grid.Column="1"
+                   Text="{Binding LongestWord}"
+                   TextColor="#134E4A"
+                   FontFamily="OpenSansSemibold"
+                   FontSize="18" />
+        </Grid>
+
+        <!-- Which letter the next word must start with -->
+        <Label Text="{Binding NextLetterText}"
+               TextColor="#0F766E"
+               FontFamily="OpenSansSemibold"
+               FontSize="20"
+               HorizontalTextAlignment="Center" />
+    </VerticalStackLayout>
+</ContentPage>

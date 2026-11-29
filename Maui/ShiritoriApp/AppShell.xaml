@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ShiritoriApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:ShiritoriApp.Views"
+    Shell.FlyoutBehavior="Disabled">
+
+    <!-- Two tabs. Shell asks the container for each page,
+         and the container gives both pages the same GameViewModel -->
+    <TabBar>
+        <ShellContent Title="Play" ContentTemplate="{DataTemplate views:PlayPage}" Route="PlayPage" />
+        <ShellContent Title="Stats" ContentTemplate="{DataTemplate views:StatsPage}" Route="StatsPage" />
+    </TabBar>
+
+</Shell>

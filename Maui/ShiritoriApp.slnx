@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ShiritoriApp/ShiritoriApp.csproj">
+    <Deploy />
+  </Project>
+</Solution>
